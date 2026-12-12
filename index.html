@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Friss informatikai és politikai hírek egy helyen.">
+  <title>HírRadar – Hírek egy helyen</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("hr:theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HírRadar főoldal"><span class="brand-mark">H<span>R</span></span><span>Hír<span class="brand-light">Radar</span></span></a>
+    <div class="topbar-right">
+      <span class="live"><i class="live-dot"></i><span id="lastUpdated">Betöltés…</span></span>
+      <button id="themeBtn" class="icon-btn" title="Világos/sötét téma" aria-label="Téma váltása">◐</button>
+      <button id="refreshBtn" class="icon-btn" title="Hírek frissítése" aria-label="Hírek frissítése">↻</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <div><p class="eyebrow" id="today"></p><h1>Mi történik <span>most?</span></h1></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Keresés a hírek között…" autocomplete="off"></label>
+    </div>
+
+    <nav class="main-nav" aria-label="Hírkategóriák">
+      <button class="nav-tab active" data-section="home">★ Főoldal</button>
+      <button class="nav-tab" data-section="tech">⌘ Informatika</button>
+      <button class="nav-tab" data-section="politics">◎ Politika</button>
+      <button class="nav-tab" data-section="saved">♥ Mentett <b id="savedCount">0</b></button>
+    </nav>
+
+    <section id="homeSection" class="news-section">
+      <div class="section-heading"><div><p class="eyebrow">KIEMELT</p><h2>Fontos hírek</h2></div><span class="section-note">Több forrás is írt róla · friss · fontos témák</span></div>
+      <div id="featured" class="featured"></div>
+      <div class="section-heading"><div><p class="eyebrow">MINDEN KATEGÓRIÁBÓL</p><h2>Legfrissebb</h2></div></div>
+      <div id="homeGrid" class="news-grid"></div>
+      <button class="more-btn" data-more>Továbbiak betöltése</button>
+    </section>
+
+    <section id="techSection" class="news-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">TECH & TUDOMÁNY</p><h2>Informatikai hírek</h2></div></div>
+      <div class="filter-row" id="techFilters">
+        <button class="filter-chip selected" data-filter="all">Összes</button>
+        <button class="filter-chip" data-filter="ai">Mesterséges intelligencia</button>
+        <button class="filter-chip" data-filter="cyber">Kiberbiztonság</button>
+        <button class="filter-chip" data-filter="hardware">Hardver</button>
+        <button class="filter-chip" data-filter="software">Szoftver</button>
+        <button class="filter-chip" data-filter="gaming">Gaming</button>
+      </div>
+      <div id="techGrid" class="news-grid"></div>
+      <button class="more-btn" data-more>Továbbiak betöltése</button>
+    </section>
+
+    <section id="politicsSection" class="news-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">KÖZÉLET & KÖZPOLITIKA</p><h2>Politikai hírek</h2></div></div>
+      <div class="filter-row" id="politicsFilters">
+        <button class="filter-chip selected" data-filter="world">Világpolitika</button>
+        <button class="filter-chip" data-filter="hungary">Magyar politika</button>
+      </div>
+      <div id="politicsGrid" class="news-grid"></div>
+      <button class="more-btn" data-more>Továbbiak betöltése</button>
+    </section>
+
+    <section id="savedSection" class="news-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">KÉSŐBBRE</p><h2>Mentett hírek</h2></div><span class="section-note">A böngésződben tárolódnak</span></div>
+      <div id="savedGrid" class="news-grid"></div>
+    </section>
+
+    <div id="statusMessage" class="status-message" role="status"></div>
+    <footer><span class="footer-brand">HírRadar</span><span>A hírek külső forrásokból származnak. A címre kattintva az eredeti cikk nyílik meg.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
